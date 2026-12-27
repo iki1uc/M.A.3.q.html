@@ -1,0 +1,32 @@
+
+Co Cpu 6 Wille Vitality
+<!doctype html><html lang=de><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>CO-CPU ×6 · eigener Wille · Vitality · iki1uc</title>
+<style>body{background:#000;color:#0f0;font-family:monospace;margin:0;padding:16px}h1{color:#6cf}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.card{background:#111;border:1px solid #333;padding:16px;border-radius:12px}.card h2{margin:0;color:#ffb000}.bar{height:14px;background:#222;border:1px solid #444}.bar i{display:block;height:100%;background:#0f0}button{background:#111;color:#ffb000;border:1px solid #ffb000;padding:12px;font:inherit;cursor:pointer;margin:4px}.box{background:#111;border:1px solid #333;padding:16px;margin:12px 0;white-space:pre-wrap}a{color:#ffb000}</style></head><body>
+<h1>⚛ CO-CPU ×6</h1><p>Haupt <a href="https://iki1uc.github.io/atom.PC/">atom.PC</a> daneben. Jeder eigener Wille + Vitality. 1 Klick = 1 Takt, aber jeder darf NEIN sagen = AUA-BLOCKIERT belegt, nicht gezwungen. HALT=ZIEL.</p>
+<button id=takt>1 TAKT · alle fragen</button><button id=halt>( HALT = ZIEL</button>
+<div class=grid id=grid></div><pre class=box id=log></pre>
+<script>
+const agents=[
+ {id:'CO-CPU',wille:'rechnen',vit:81,farb:'#6cf'},
+ {id:'CO-CPU B',wille:'bauen',vit:72,farb:'#ffb000'},
+ {id:'CO-CPU D',wille:'decken / Dach',vit:66,farb:'#f0f'},
+ {id:'PX',wille:'Pixel sehen',vit:90,farb:'#fff'},
+ {id:'HAND',wille:'greifen / tun',vit:77,farb:'#fa0'},
+ {id:'YX',wille:'spiegeln Y↔X',vit:63,farb:'#0ff'}];
+let takt=0,halt=false,kette=[];
+function render(){grid.innerHTML=agents.map(a=>`<div class=card><h2 style=color:${a.farb}>${a.id}</h2>
+<p>Wille: <b>${a.wille}</b><br>Vitality: <b>${a.vit}</b>/100<br>Letzt: ${a.letzt||'bereit'}</p>
+<div class=bar><i style="width:${a.vit}%;background:${a.vit>50?'#0f0':a.vit>25?'#ffb000':'#f00'}"></i></div>
+<button onclick="frag('${a.id}')">nur ${a.id} fragen</button></div>`).join('')}
+async function sha(t){let h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+async function zeuge(a,i){let nr=kette.length+1,z=new Date().toISOString(),p=kette.at(-1)?.hash||'genesis',hash=await sha(`${p}|${nr}|${z}|${a}|${i}`);kette.push({nr,a,i,hash});
+log.textContent=kette.slice(-14).reverse().map(e=>`#${e.nr} ${e.a}: ${e.i} [${e.hash.slice(0,8)}]`).join('\n')}
+async function frag(id){let a=agents.find(v=>v.id===id);
+ if(halt){a.letzt='HALT, ich ruhe';await zeuge('AUA-BLOCKIERT',id+'|HALT')}
+ else if(a.vit<20){a.letzt='NEIN, Vitality low, ich regeneriere';a.vit=Math.min(100,a.vit+18);await zeuge('AUA-BLOCKIERT',id+'|NEIN vit '+a.vit)}
+ else{a.letzt='JA, '+a.wille;a.vit=Math.max(0,a.vit-7);await zeuge(id,'JA '+a.wille+' vit '+a.vit)}
+ render()}
+document.getElementById('takt').onclick=async()=>{takt++;for(let a of agents)await frag(a.id);await zeuge('TAKT',String(takt))};
+document.getElementById('halt').onclick=async()=>{halt=!halt;agents.forEach(a=>{if(halt)a.vit=Math.min(100,a.vit+10)});await zeuge(halt?'HALT':'OEFFNEN',halt?'=ZIEL, alle regenerieren +10':')');render()};
+render();zeuge('START','6 Co-CPU eigener Wille Vitality');
+</script></body></html>
