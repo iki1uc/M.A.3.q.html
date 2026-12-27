@@ -1,0 +1,63 @@
+
+Glaskugel Rabe Plug Clean
+<!doctype html><html lang=de><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>GLASKUGEL · RABE · Plug</title><style>
+:root{--bg:#0d0b12;--surface:#17131f;--ink:#f2ecdf;--muted:#a79db8;--line:#352c4a;--primary:#9d7bff;--amber:#e8b34b;--raven:#050408}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui;padding:16px}
+.wrap{max-width:900px;margin:auto}h1{color:var(--amber);font-size:clamp(1.7rem,6vw,2.6rem);margin:8px 0 4px}
+.sub{color:var(--muted);font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+#meldung{font:12px monospace;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--muted);margin:12px 0}
+#meldung.ok{color:#8affab}#meldung.bad{color:#ff8a8a}
+.buehne{position:relative;display:flex;justify-content:center;align-items:center;min-height:440px}
+.mist{position:absolute;inset:-30px;filter:blur(40px);pointer-events:none;background:radial-gradient(circle at 30% 40%,#9d7bff38,transparent 55%),radial-gradient(circle at 70% 60%,#e8b34b24,transparent 55%);animation:mist 7s ease-in-out infinite}
+@keyframes mist{50%{transform:translate(6%,-5%) scale(1.18);opacity:.9}}
+#kugel{position:relative;width:min(62vw,340px);aspect-ratio:1;border-radius:50%;overflow:hidden;cursor:pointer;border:1px solid var(--line);
+background:radial-gradient(circle at 35% 30%,#ffffff47,transparent 42%),radial-gradient(circle at 50% 60%,#2a2038,#0a0714 72%);
+box-shadow:0 0 60px #9d7bff59,inset 0 0 40px #000a;animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-7px)}}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.rabe{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.rabe svg{width:58%;height:58%;filter:drop-shadow(0 6px 16px #000)}
+.eye{fill:#ff5470;filter:drop-shadow(0 0 6px #ff5470);animation:blink 2.6s infinite}
+.rabe.off .eye{animation:none;opacity:.15;fill:var(--muted)}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+.steuerung{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}@media(min-width:640px){.steuerung{grid-template-columns:repeat(4,1fr)}}
+button{font:inherit;padding:12px;border-radius:10px;cursor:pointer;background:var(--surface);color:var(--amber);border:1px solid var(--amber);min-height:44px}
+button:hover:not(:disabled){background:var(--amber);color:var(--bg)}button:disabled{opacity:.35;cursor:default}
+#bh{border-color:#ff5470;color:#ff5470}#bh:hover:not(:disabled){background:#ff5470}
+.status{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:12px 0;font:12px monospace;color:var(--muted)}
+#log{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;font:11px/1.5 monospace;color:var(--muted);max-height:200px;overflow:auto;white-space:pre-wrap}
+@media(prefers-reduced-motion:reduce){.mist,#kugel{animation-duration:14s}.eye{animation:none}}
+</style></head><body><div class=wrap>
+<h1>GLASKUGEL · RABE</h1><div class=sub>GLAS KUGEL DASH CTRL · 81 Welt 0/1 · Name = Funktion</div>
+<div id=meldung>bereit · 1 Klick = 1 Schritt · Plug separat, nervt keinen</div>
+<div class=buehne><div class=mist></div><div id=kugel title="Klick = 1 Schritt"><canvas id=regen></canvas>
+<div id=rabe class=rabe><svg viewBox="0 0 100 100"><path d="M28 78 Q22 60 32 48 Q26 38 36 32 Q44 28 50 30 Q58 26 64 32 Q74 40 70 52 Q78 60 72 68 Q76 78 66 82 Q50 86 36 82Z" fill="#050408"/><ellipse cx=48 cy=34 rx=13 ry=11 fill="#050408"/><path d="M58 32 L74 36 L60 40Z" fill="#1a1a1a"/><circle class=eye cx=54 cy=32 r=2.6/><path d="M32 58 Q44 52 56 58 Q66 53 72 58" stroke="#222" fill=none/></svg></div></div></div>
+<div class=steuerung><button id=bo>) Klammer öffnen</button><button id=br disabled>0/1 Regen · 81</button><button id=ba>👁 Auge</button><button id=bh disabled>( HALT = ZIEL</button></div>
+<div class=status><span>Schritt <b id=sn>0</b></span><span>Klammer <b id=ks>zu (</b></span><span>Zeuge <b id=zn>#0</b></span><span>NR/1 <b id=nr>allein</b></span></div>
+<pre id=log>leer</pre></div>
+<script>
+"use strict";const $=i=>document.getElementById(i),cv=$("regen"),x=cv.getContext("2d");
+let offen=false,schritt=0,auge=true,kette=[],W=0,H=0;
+let embedded=false;try{embedded=parent!==window}catch(e){}
+$("nr").textContent=embedded?"Plug":"allein";
+function send(m){if(embedded)try{parent.postMessage({nr:1,...m},"*")}catch(e){}}
+async function sha(t){try{let h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("")}catch(e){let h=2166136261;for(let c of t)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h.toString(16).padStart(8,"0").repeat(8)}}
+async function zeuge(art,info){let nr=kette.length+1,zeit=new Date().toISOString(),prev=kette.at(-1)?.hash||"genesis",hash=await sha(`${prev}|${nr}|${zeit}|${art}|${info}`);kette.push({nr,zeit,art,info,hash});send({type:art==="HALT"?"halt":"zeuge",art,info,verdict:art==="AUA-BLOCKIERT"?"HALT":"OK"});ui()}
+function msg(t,c=""){$("meldung").textContent=t;$("meldung").className=c}
+function ui(){$("sn").textContent=schritt;$("ks").textContent=offen?"offen )":"zu ( · HALT";$("zn").textContent="#"+kette.length;$("rabe").classList.toggle("off",!auge);$("bo").disabled=offen;$("br").disabled=!offen;$("bh").disabled=!offen;
+$("log").textContent=kette.slice(-15).reverse().map(e=>`#${e.nr} ${e.zeit.slice(11,19)} ${e.art}: ${e.info} [${e.hash.slice(0,8)}]`).join("\n")||"leer"}
+function size(){let r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)}addEventListener("resize",size);
+async function aktion(a){schritt++;
+ if(a==="oeffnen"){if(offen){msg("AUA-BLOCKIERT · schon offen","bad");return zeuge("AUA-BLOCKIERT","OEFFNEN|schon offen")}offen=true;msg(") MAIN KLAMMER OFFEN · Zug beginnt","ok");await zeuge("OEFFNEN",")")}
+ if(a==="halt"){if(!offen){msg("AUA-BLOCKIERT · schon zu · HALT = ZIEL","bad");return zeuge("AUA-BLOCKIERT","HALT|schon zu")}offen=false;x.clearRect(0,0,W,H);msg("( HALT = ZIEL · Stand bleibt Zeuge","ok");await zeuge("HALT","=ZIEL")}
+ if(a==="regen"){if(!offen){msg("AUA-BLOCKIERT · erst ) öffnen","bad");return zeuge("AUA-BLOCKIERT","REGEN|erst )")}x.clearRect(0,0,W,H);x.font="14px monospace";x.textAlign="center";for(let i=0;i<81;i++){let b=Math.random()>.5?"1":"0";x.fillStyle=b==="1"?"#9d7bffe6":"#e8b34be6";x.fillText(b,Math.random()*W,Math.random()*H)}msg("0/1 Regen · 81 gefallen","ok");await zeuge("REGEN","81")}
+ if(a==="auge"){auge=!auge;msg("Auge "+(auge?"AN · Zeuge sieht, rotes Auge":"aus"),auge?"ok":"");await zeuge("AUGE",auge?"an":"aus")}
+ ui()}
+$("bo").onclick=()=>aktion("oeffnen");$("br").onclick=()=>aktion("regen");$("ba").onclick=()=>aktion("auge");$("bh").onclick=()=>aktion("halt");
+$("kugel").onclick=()=>aktion(offen?"regen":"oeffnen");
+addEventListener("message",e=>{let d=e.data;if(!d||d.nr!==1||!embedded||e.source!==parent)return;
+ if(d.type==="hello"){send({type:"ready",titel:document.title});if(d.halt&&offen)aktion("halt")}
+ if(d.type==="halt"&&d.on&&offen)aktion("halt")});
+size();zeuge("START","GLASKUGEL · RABE · Plug · 81 Welt 0/1");ui();
+</script></body></html>
