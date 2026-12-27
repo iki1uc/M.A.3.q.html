@@ -1,0 +1,52 @@
+
+
+<!doctype html><html lang=de><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>ME 6D · Ring7 · 4 Stationen LIVE · iki1uc</title>
+<style>body{background:#000;color:#fff;font:15px Consolas,monospace;padding:16px;text-align:center}
+h1{color:#0ff}button,a.btn{background:#111;color:#ffcc44;border:2px solid #ffcc44;padding:10px 14px;border-radius:8px;font:inherit;cursor:pointer;margin:3px;text-decoration:none;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;max-width:1000px;margin:14px auto}
+.st{border:1px solid #333;background:#111;border-radius:10px;padding:12px}.st b{color:#0ff;font-size:20px}
+input{width:92%;background:#000;color:#7cfc00;border:1px solid #444;padding:9px;font:inherit}
+pre{text-align:left;max-width:1000px;margin:12px auto;white-space:pre-wrap;background:#050505;border:1px solid #333;padding:10px;max-height:300px;overflow:auto}
+.aus{opacity:.35}</style></head><body>
+<h1>ME – 6D EVO / RAW / TRANSCORE</h1>
+<p>Ring‑7 Relativität · ME=ALPHA=ROOT=Ursprung=360°&100%<br>
+D1 Ursprung · D2 Achse · D3 Raum · D4 Zeit · D5 Energie · D6 Identität<br>
+☀️ Sonne Mann · MA³ oben · CTRL hell · Copyright 2026 iki1uc, proprietär</p>
+<canvas id=cv width=600 height=600 style="max-width:92vw;height:auto"></canvas>
+<p><a class=btn href="https://www.tiktok.com/@iki1uc" target=_blank rel=noopener>▶ mein TikTok @iki1uc</a></p>
+<div class=grid id=grid></div>
+<h2>Protokoll Eingang / Ausgang · live wie ist</h2><pre id=log></pre>
+<script>
+// FIX-NAMEN AM ANFANG, nur das, ganz wichtig bei allen Stationen
+const FIX=["ME","HOME","REAL.PC","CTRL"];
+const bus=("BroadcastChannel"in window)?new BroadcastChannel("iki1uc-live"):null;
+const gesteckt={}; FIX.forEach(n=>gesteckt[n]=true);
+function drawRing7(ctx){const cx=300,cy=300,radius=260;ctx.strokeStyle="#6cf";ctx.lineWidth=4;
+ ctx.beginPath();ctx.arc(cx,cy,radius,0,Math.PI*2);ctx.stroke();
+ ctx.fillStyle="#6cf";ctx.font="20px monospace";ctx.fillText("Ring-7 (Relativität)",cx-110,cy-radius-10);
+ ctx.fillText("ME 360° 100%",cx-70,cy);}
+drawRing7(cv.getContext("2d"));
+function zeig(richtung,daten){log.textContent+=richtung+" "+JSON.stringify(daten)+"\n";log.scrollTop=1e9}
+function empfangen(daten){ // Eingang kontrolliert: nur Fix-Namen, sonst UNKNOWN, nicht extra
+ if(!FIX.includes(daten.von)||!FIX.includes(daten.an)){zeig("EINGANG UNKNOWN",daten);return}
+ if(!gesteckt[daten.an]){zeig("EINGANG AUSGESTECKT",daten);return}
+ zeig("EINGANG",daten)}
+if(bus)bus.onmessage=e=>empfangen(e.data);
+addEventListener("storage",e=>{if(e.key==="iki1uc-live"&&e.newValue)empfangen(JSON.parse(e.newValue))});
+FIX.forEach(name=>{
+ const d=document.createElement("div");d.className="st";d.id="st-"+name;
+ d.innerHTML="<b>"+name+"</b><br><input placeholder='live Daten, wie ist'><br>"+
+ "<button>Plug raus/rein</button> <button>Senden an alle</button>";
+ const [eingabe]=d.getElementsByTagName("input"),[plug,senden]=d.getElementsByTagName("button");
+ plug.onclick=()=>{gesteckt[name]=!gesteckt[name];d.classList.toggle("aus",!gesteckt[name]);
+  zeig(gesteckt[name]?"PLUG REIN":"PLUG RAUS",{station:name,zeit:new Date().toISOString()})};
+ senden.onclick=()=>{if(!gesteckt[name])return;
+  FIX.filter(an=>an!==name).forEach(an=>{
+   const daten={von:name,an:an,wert:eingabe.value,zeit:new Date().toISOString()};
+   zeig("AUSGANG",daten);empfangen(daten); // diese Seite
+   if(bus)bus.postMessage(daten); // andere Tabs/Fenster live
+   localStorage.setItem("iki1uc-live",JSON.stringify(daten));})};
+ grid.appendChild(d)});
+zeig("START",{fix:FIX,hinweis:"4 Stationen beliebig steckbar, diese Datei mehrfach öffnen = live zwischen Fenstern"});
+</script></body></html>
