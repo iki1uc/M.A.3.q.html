@@ -1,0 +1,25 @@
+
+
+<!doctype html><html lang=de><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>on3Dashboard · Pipeline Pumpe Bogen Wetter · iki1uc</title>
+<style>body{background:#000;color:#7cfc00;font:15px Consolas,monospace;padding:16px;text-align:center}
+button{background:#111;color:#ffd700;border:1px solid #ffd700;padding:12px 16px;border-radius:8px;font:inherit;cursor:pointer;margin:3px}
+canvas{border:1px solid #123d24;border-radius:12px;max-width:96vw}pre{text-align:left;max-width:760px;margin:auto;white-space:pre-wrap}</style></head><body>
+<h1>ON3 Dashboard · Pipeline · Pumpe · Bogen · Wetter</h1>
+<p>☀️ Sonne Mann · MA³ oben · CTRL hell · ein Move bewusst, kein Dauer-Loop<br>Copyright 2026 iki1uc, proprietär</p>
+<p><button onclick="move()">▶ MOVE, Bogen schleudern</button><button onclick="wirbel()">🌀 Wirbel +1</button><button onclick="reset()">↺ sauber</button></p>
+<canvas id=c width=720 height=360></canvas><pre id=log>bereit</pre>
+<script>
+let t=0,w=1;const x=c.getContext("2d");
+function reset(){t=0;w=1;x.clearRect(0,0,720,360);log.textContent="bereit, sauber"}
+function wirbel(){w=Math.min(9,w+1);log.textContent="Wirbel="+w+" · mehr ist zu viel, Deckel 9"}
+function move(){t++;
+ // Pipeline: Werte rein, Pumpe drückt, Bogen fliegt, Wetter antwortet
+ const druck=40+10*Math.sin(t), wind=5*w*Math.cos(t/2), regen=Math.max(0,Math.round(50+40*Math.sin(t/3)));
+ x.strokeStyle=`hsl(${90+t*20},100%,60%)`;x.lineWidth=2;x.beginPath();
+ for(let i=0;i<=72;i++){const px=i*10, py=320-220*Math.sin(Math.PI*i/72)-wind*Math.sin(i/6+w);
+  i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
+ x.fillStyle="#ffd700";x.beginPath();x.arc(360+wind*4,90,18,0,7);x.fill();
+ log.textContent=`Move ${t} · Pipeline durch alle Tore 1x: pc→pz→pq→)(px→META7→kral→visit→ha.ri.ka · Werte rein · Pumpe Druck=${druck.toFixed(1)} · Bogen geschleudert · Wetter Wind=${wind.toFixed(1)} Regen=${regen}% Wirbel=${w}\nTiming: 1 Klick = 1 Bogen, so oft wir timen können, kein Auto`;
+}
+</script></body></html>
