@@ -1,0 +1,43 @@
+
+Glaskugel Dash
+<!doctype html><html lang=de><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>GLASKUGEL DASH · EREIGNIS · COMMAND.ER · iki1uc</title>
+<style>body{background:#000;color:#e6efe0;font:15px Consolas,monospace;padding:16px;text-align:center}
+h1{color:#ffd11a}button{background:#141c15;color:#ffd11a;border:1px solid #54e28a;padding:11px 14px;border-radius:8px;font:inherit;cursor:pointer;margin:3px}
+pre{text-align:left;max-width:860px;margin:12px auto;white-space:pre-wrap;background:#050805;border:1px solid #243425;padding:10px;max-height:320px;overflow:auto}
+.row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.ch{border:1px solid #243425;border-radius:99px;padding:5px 11px;cursor:pointer}
+.a{background:#22300f;color:#ffd11a}</style></head><body>
+<h1>GLASKUGEL DASH · EREIGNIS</h1>
+<p>NC · SC · COMMAND.ER · D:\9 · 24 Wurzeln · EG Glaskugel · K1 Pyramide · K2 Würfel · K3 Zylinder<br>
+☀️ Sonne Mann · MA³ oben · CTRL hell · Copyright 2026 iki1uc, proprietär</p>
+<canvas id=cv width=560 height=560 style="max-width:92vw;height:auto;background:#000;border:1px solid #243425"></canvas>
+<p id=stand>Arbeit 162 · Etage EG</p>
+<div class=row id=wurzeln></div>
+<p><button onclick="ereignis('PUMPE')">F2 PUMPE ×3</button><button onclick="ereignis('VERWURZELN')">F3 VERWURZELN ÷3</button>
+<button onclick="ereignis('KATAPULT')">F4 KATAPULT</button><button onclick="ereignis('PIPELINE')">F5 PIPELINE in in in · ni ni ni</button>
+<button onclick="ereignis('HALT')">HALT</button></p>
+<pre id=log></pre>
+<script>
+const FL=["EG Glaskugel","K1 Pyramide","K2 Würfel","K3 Zylinder"];
+const ITEMS=[["Nc Root Control Center",1,3],["Nc Os Toolator",1,9],["Nc Os Ctrl Toolator",1,81],["Nc Os Ctrl.ler Toolator",1,3],["Nc Os Destillat Physik",1,9],["Nc Src Setup Alle",1,81],["Bio Bios Biosen Aufersteh",2,3],["Pyton Beos Editor",2,9],["El Burro Entschlackter",2,81],["Attack Run Angriff Beste",2,3],["9k Fuhrung Eigene Statt",2,9],["All Er Alle Regeln",2,81],["Pq Max Power Stage",3,3],["Maus Gefuhrt Gpu Ns",3,9],["Mc Fly 81 729",3,81],["Zoog Hdf Sortieromat",3,3],["Net Vol Wurzel",3,9],["Real Pc Hub Continuum",3,81],["Our Puzzle Dreieck Eck",3,3],["Nc-Src-Index-New",1,3],["NOAH-Index-WURZEL-Prozessor",3,9],["Noah-Wurzel-Logisch-Vfinal",3,81],["WURZEL-9x-PRISMATIKUM-MESSER-RUUH",3,3],["Noel-Noah-Von-Sam-ALLER-ALLEM-Unified",2,9]].map(a=>({n:a[0],at:a[1],val:a[2]}));
+let sel=0,arbeit=162,halt=false,seq=0,prev="00000000";
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h.toString(16).padStart(8,"0")};
+function render(){wurzeln.innerHTML="";ITEMS.forEach((it,i)=>{const d=document.createElement("span");d.className="ch"+(i===sel?" a":"");
+ d.textContent=it.n+" "+it.val+" "+FL[it.at].split(" ")[0];d.onclick=()=>{sel=i;ereignis("WAHL")};wurzeln.appendChild(d)});
+ stand.textContent="Arbeit "+arbeit+" · Wahl "+ITEMS[sel].n+" "+ITEMS[sel].val+" · Etage "+FL[ITEMS[sel].at]+(halt?" · HALT=ZIEL":"");draw()}
+function draw(){const x=cv.getContext("2d");x.clearRect(0,0,560,560);x.strokeStyle="#6cf";x.lineWidth=3;
+ x.beginPath();x.arc(280,280,240,0,Math.PI*2);x.stroke();x.strokeStyle="#ffd11a";
+ x.beginPath();x.moveTo(280,120);x.lineTo(150,400);x.lineTo(410,400);x.closePath();x.stroke();
+ x.strokeStyle="#54e28a";x.strokeRect(210,210,140,140);x.fillStyle="#fff";x.font="20px monospace";
+ x.fillText("GLASKUGEL 81 · MITTE 41",150,280);x.fillText(ITEMS[sel].val+" · "+FL[ITEMS[sel].at],190,320)}
+function ereignis(typ){const it=ITEMS[sel];let txt="";
+ if(typ!=="HALT"&&halt)txt="HALT blockiert, löscht nichts";
+ else if(typ==="PUMPE"){const n=Math.min(729,it.val*3);if(arbeit<n-it.val)txt="zu wenig Arbeit";else{arbeit-=n-it.val;it.val=n;txt="PUMPE → "+n}}
+ else if(typ==="VERWURZELN"){const n=Math.max(1,it.val/3);arbeit+=it.val-n;it.val=n;txt="VERWURZELT → "+n}
+ else if(typ==="KATAPULT"){if(arbeit<it.val)txt="zu wenig Arbeit";else{arbeit-=it.val;it.at=(it.at+1)%4;txt="KATAPULT → "+FL[it.at]}}
+ else if(typ==="PIPELINE")txt="PIPELINE in in in EG→K1→K2→K3 · ni ni ni zurück · Wert "+it.val;
+ else if(typ==="HALT"){halt=!halt;txt=halt?"HALT = ZIEL":"NEU, Zeuge bleibt"}
+ else txt="WAHL "+it.n;
+ const h=hash(prev+"|"+seq+"|"+typ+"|"+txt);log.textContent="#"+seq+" "+new Date().toLocaleTimeString()+" "+typ+" "+txt+" hash="+h+" ← "+prev+"\n"+log.textContent;prev=h;seq++;render()}
+render();ereignis("START");
+</script></body></html>
