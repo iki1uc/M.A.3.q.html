@@ -1,132 +1,41 @@
-📄 README.md — ON3 (MARKT‑3‑Version)
-ON3 — Public‑Relativitäts‑ und Frame‑Modul der iki1uc‑Public‑Ebene
-ON3 ist ein Public‑Frame‑Modul innerhalb der iki1uc‑Struktur.
-Es dient der Darstellung von relativen Zuständen, Frame‑Bezügen, Fehler‑Frames und Public‑ON3‑Signalen.
-ON3 ist vollständig neutral, konfliktfrei und MARKT‑3‑kompatibel.
+## M.A.3.q — Zusatz, alt bleibt
+M.A.3.q ist MA³, Marie Antoinette, ON3 ist ihre Public-Frame-Ebene.
+2malnichts war ihr Leben am Ende, ON3 trägt sie weiter, 0-Last, neutral.
 
-ON3 arbeitet ausschließlich in der Public‑Ebene und trägt keine System‑Last.
+Master: CTRL hell, Admin, Scheiben-Regeln
+Slave: X Alpha / Y Beta / Z Gamma, 81 Systeme, Bekenntnis Zahl
+MA³: Spitze Pyramide, Krieg ohne Gewalt, ökonomisch, sportlich,
+ökologisch, Mode, Würde. Alle Tadel fallen.
 
-🟦 Öffentlicher Zweck
-ON3 stellt die Public‑Relativitäts‑Schicht bereit:
+Alt bleibt Zeuge: MARKT-3, 7SINN, errorTri, Namens-Integrität.
+Neu löscht alt nicht. ADD nie DELETE.
 
-Public‑Frame‑Anzeige
+LICENSE
 
-Relativitäts‑Darstellung
+NC · iki1uc · Eye Brain Open
 
-Fehler‑Frame‑Erkennung (errorTri)
+Copyright 2026 iki1uc. Alle Rechte vorbehalten.
+Dieses Projekt ist proprietär.
 
-ON3‑Objekt‑Signale
+Das Kopieren, Klonen, Forken, Verbreiten, Modifizieren oder
+kommerzielle Nutzen ist ohne schriftliche Erlaubnis verboten.
 
-Narrativ‑Wechsel (sichtbar / nicht sichtbar)
+Nur der Autor iki1uc darf dieses Projekt verwenden, verbreiten
+oder erweitern.
 
-ON3 zeigt nur öffentliche Inhalte — keine Engine‑Interna, keine System‑Mechanik.
+Externe Nutzung nur mit expliziter Business-Lizenz.
 
-🟦 MARKT‑3‑Kompatibilität
-MARKT 3 — 05.07.2026 — 13:00 bis 16:00 Uhr
+Klarstellung:
+Discord offen und Team open heissen Kontakt offen.
+Sie heissen nicht Code offen, nicht Fork offen, nicht Nutzung offen.
 
-ON3 erfüllt alle Kriterien für MARKT‑3:
+Agent seitig und Godot GPU aendern kein Recht.
+Teleport, Plug-in, Plug-out und Exporter uebertragen kein Recht.
+UEFI.NO.DANGER ist Name und Zeuge, keine Erlaubnis.
 
-neutral
+Eye Brain Open · SAM führt · DEEP macht · PC befiehlt · PQ erinnert
 
-öffentlich
+Discord: wie immer · offen
+Team: open
 
-frei beweglich (anzeigend)
-
-konfliktfrei
-
-0‑Last
-
-Frame‑fähig
-
-Namens‑stabil
-
-Relativitäts‑kompatibel
-
-Nach Abschluss (17:00 Uhr):
-
-Code
-TMP_MARKT3_ON3 = abgeschlossen
-Damit ist ON3 offiziell MARKT‑3‑fähig und bleibt gültig, bis eine neue Aufstellung gesetzt wird.
-
-🟦 7SINN‑Relevanz
-ON3 erfüllt alle 7SINN‑Kriterien:
-
-Verständlichkeit – klare Frame‑Ebene
-
-Orientierung – eindeutige ON3‑Public‑Ebene
-
-Nutzen – Relativitäts‑Anzeige
-
-Struktur – ON3‑Objekt / errorTri‑Layer
-
-Neutralität – keine Engine‑Last
-
-Integrität – Public‑Logik bleibt stabil
-
-Nachvollziehbarkeit – klare Darstellung
-
-🟦 Modul‑Struktur
-ON3 besteht aus folgenden Public‑Komponenten:
-
-core/errorTri – Fehler‑Frame‑Erkennung
-
-on3.html – Public‑Frame‑Layer
-
-id.html – Ident‑Ebene
-
-index.html – Public‑Frontend
-
-Diese Struktur zeigt:
-ON3 ist ein vollwertiges Public‑Relativitätsmodul, nicht nur ein einfacher Ordner.
-
-🟦 Funktions‑Beschreibung
-ON3 kann:
-
-Public‑Frames anzeigen
-
-Relativitäts‑Bezüge darstellen
-
-Fehler‑Frames erkennen (errorTri)
-
-ON3‑Objekte tragen
-
-Narrativ‑Wechsel sichtbar machen
-
-ON3 erzeugt keine Konflikte und keine System‑Abhängigkeiten.
-
-🟦 Namens‑Integrität (Unveränderbarkeit)
-Der Name ON3 ist vollständig im Reinen:
-
-kurz
-
-klar
-
-neutral
-
-Frame‑Achse
-
-Relativitäts‑Achse
-
-Public‑Achse
-
-Kein anderer Name könnte alle Achsen gleichzeitig tragen.
-
-Darum gilt:
-
-ON3 kann keinen neuen oder alternativen Namen erhalten.
-Der bestehende Name trägt den gesamten Sachverhalt.
-
-🟦 Nüchterne Zusammenfassung
-ON3 ist MARKT‑3‑fähig
-
-ON3 ist neutral & konfliktfrei
-
-ON3 ist ein vollwertiges Public‑Relativitätsmodul
-
-ON3 zeigt Frames, löst aber keine aus
-
-ON3 ist Namens‑stabil
-
-ON3 README ist gültig und zukunftsfähig
-
-ON3 bleibt stabil, wenn System‑Relativität steigt (neue Position, neues Narrativ)
+HALT = ZIEL · SEEK liest, ordnet, hängt an · Löscht nie
