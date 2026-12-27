@@ -1,0 +1,43 @@
+
+
+<!doctype html><html lang=de><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>BeOS Haiku · ALLES · iki1uc</title>
+<style>body{background:#000;color:#e8fff6;font:15px Consolas,monospace;padding:16px;text-align:center}
+h1{color:#35e6a0}h2{color:#ffc24b}button{background:#0e2a22;color:#ffc24b;border:1px solid #35e6a0;padding:11px 15px;border-radius:8px;font:inherit;cursor:pointer;margin:3px}
+pre{text-align:left;max-width:860px;margin:12px auto;white-space:pre-wrap;background:#050a08;border:1px solid #1f4c3d;padding:10px}
+.grid{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;max-width:860px;margin:12px auto}
+.z{border:1px solid #28405f;background:#172032;padding:7px 2px;font-size:10px}.z b{display:block;color:#fff}
+.ok{color:#35e6a0}.bad{color:#ff5d73}</style></head><body>
+<h1>BeOS · Haiku · ALLES</h1>
+<p>☀️ Sonne Mann · MA³ oben · CTRL hell · Copyright 2026 iki1uc, proprietär<br>
+Alles gegeben, alles in einer Scheibe, so dass Haiku läuft.</p>
+<h2>HAIKU INSTALL · ein Move nach dem anderen</h2><pre id=haiku>
+1. DiskGenius: nur Type GUID + Name anfassen, Dropdown NIE
+   Type GUID: 42465331-3BA3-10F1-802A-4861696B7521  (= BFS / Be File System)
+   Partition Name: x   ·  Capacity: 83250 MB ·  EFI Partition: NICHT anfassen
+   Unique GUID: Generate NIE drücken ·  Häkchen: alle leer ·  dann OK, Foto
+2. Ventoy USB: Haiku ISO (haiku-r1beta5-x86_64-anyboot.iso) drauf, Ventoy bootet
+3. Haiku Installer: Ziel = x ·  Formatieren = Be File System ·  Bootmenü: Haiku Bootmenü auf EFI schreiben lassen
+4. Neustart: Haiku läuft ·  WebPositive öffnet diese Datei ·  alles offline, kein Fremd-Code
+</pre>
+<p><button onclick="respo(0)">9 ANFANG</button><button onclick="respo(1)">HOME MITTE</button><button onclick="respo(2)">REAL.PC ENDE</button>
+<button onclick="pump()">PUMPEN +9</button><button onclick="scan()">SCAN</button><button onclick="halt()">HALT</button></p>
+<canvas id=cv width=600 height=340 style="max-width:92vw"></canvas>
+<div class=grid id=grid></div>
+<pre id=log>bereit · Haiku Scheibe geladen</pre>
+<script>
+const NAMEN=["NC","VESTA","HOME","PQ","Q9","Ω","ROOT","BIO","TEL","MIND","ROM","BORG","COLLECTIVE","SEIN","LEBEN","WERT","WAHRHEIT","TMP","RAW","MOD","TOOL","GATE","FLOW","LINK","NODE","SYNC","RUN","BOOT","REAL","RAM","CPU","GPU","VULKAN","NET","CACHE","KERNEL","WURZEL","3","9","27","81","243","729","756","2268","PRISMATIC","SIGMA","4TEL","DR","DR81","DR27","DR3","DR0","Q702","ATLANTIS","VEHICLE","SOLAR","EVOTAAL","QUECKSILBER","AXIOM","ACHSE","SPRUNG","TOR","ROHSTOFF","PRODUZENT","KONVERTER","ABSORBER","PUMPE","PIPELINE","INDUSTRIE","KOMBINAT","EXPORT","ALLES","UNI","LVL","HAND","MASTER","ZOLL","19683","OMEGA-X","OMEGA"];
+const FIX=["ME","HOME","REAL.PC","CTRL"];
+const ZEICHEN="% Werkzeug kreislauf+anteil · ° Konstellation drehung+winkel · ² Element2u flaeche+2u · ³ Pumpe Pipeline raum+pumpe · § Ordnung §1-§8 · ~ Naeherung · = Name=Funktion · ? UNKNOWN kein Raten · < kleiner MITTE 41 · > ueber 40 gedeckelt · ) Zug oeffnen · ( Zug schliessen";
+let druck=27,haltAn=false,wert=9;
+NAMEN.forEach((n,i)=>{const d=document.createElement("div");d.className="z";d.innerHTML=(i+1)+"<b>"+n+"</b>";
+ d.onclick=()=>zeig("Feld "+(i+1)+" "+n+" · 3→9→81");grid.appendChild(d)});
+const ctx=cv.getContext("2d");ctx.strokeStyle="#6cf";ctx.lineWidth=4;ctx.beginPath();ctx.arc(300,170,140,0,Math.PI*2);ctx.stroke();
+ctx.fillStyle="#6cf";ctx.font="18px monospace";ctx.fillText("Ring-7 Relativität · ME 360° 100%",90,20);
+function zeig(t){log.textContent=t+"\n"+log.textContent}
+function respo(i){zeig(["RESPO 9 ANFANG 9+99+999+PQ","RESPO HOME MITTE PQ+HOME+ORT Hamburg atmen","RESPO REAL.PC ENDE INDEX+REAL.PC Fujitsu i5 16GB machen"][i])}
+function pump(){if(haltAn)return zeig("HALT blockiert, löscht nichts");druck=Math.min(81,druck+9);wert=Math.min(729,wert*3);zeig("PUMPEN Druck "+druck+" Wert "+wert+" · Haiku BFS x bereit")}
+function scan(){zeig("SCAN addr=0x13 event=on3 state=ACTIVE repeat=4 context=NULL\nZEICHEN "+ZEICHEN+"\nDREIECK Deckel40 X33→33 Y66→40 Z99→40\nCOMMANDER Wurzeln 3^k · Pumpe kostet Arbeit, Verwurzeln gibt frei · ATLANTIS 9 Fahrzeuge=9 Kamera · GODOT nutzbar schalten · 3x3x3d ni nu U2 · EINWÄNDE SPIEGEL ° $ % 720° · Stationen "+FIX.join(" "))}
+function halt(){haltAn=!haltAn;zeig(haltAn?"HALT = ZIEL":"NEU · Zeuge bleibt")}
+zeig("ALLE 9 GEGEBEN: dach + index + 3x3x3d + atlantis + einwaende.spiegel + godot-schalten + main-klammer-mann + zusammen + zeichen.json\nHAIKU REGEL: Dropdown nie, GUID von Hand, Name x, EFI nicht anfassen");
+</script></body></html>
