@@ -1,0 +1,23 @@
+
+T I P 9 Kral
+<!doctype html><html lang=de><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>t.i.p.9.kral · iki1uc</title>
+<style>body{background:#000;color:#ffd700;font:15px Consolas,monospace;padding:16px;text-align:center}
+button{background:#111;color:#ffd700;border:1px solid #ffd700;padding:12px 18px;border-radius:8px;font:inherit;cursor:pointer}
+pre{color:#7cfc00;text-align:left;max-width:720px;margin:14px auto;white-space:pre-wrap;border:1px solid #123d24;padding:14px;border-radius:12px}
+.figur{font-size:80px}</style></head><body>
+<h1>t.i.p.9.kral</h1><div class=figur>👑🧍</div>
+<p>T = Teil · I = Ich · P = Portion · 9 = Feld · KRAL = König<br>
+MA³ oben · CTRL hell · Name ist Funktion · Funktion ist Name<br>Copyright 2026 iki1uc, proprietär</p>
+<button onclick="move()">▶ MOVE</button>
+<pre id=log>bereit · Kral wartet auf META7</pre>
+<script>
+let s=0;const moves=[
+"1 T · Teil genommen, Portion aus META7",
+"2 I · Ich, Mann, Bekenntnis Zahl",
+"3 P · Portion in Zelle, Figur auf Feld",
+"4 9 · Feld 9, Scheibe steht",
+"5 KRAL · König sitzt, Würde, Krieg ohne Gewalt",
+"6 HALT = ZIEL · Stand bleibt Zeuge"];
+function move(){log.textContent+="\n"+(moves[s]||"HALT");s++}
+</script></body></html>
