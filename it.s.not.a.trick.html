@@ -1,0 +1,45 @@
+
+Dinos Core Wuerde
+<!doctype html><html lang=de><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>DINOS CORE 3GB · ON3 Vis · WÜRDE · iki1uc</title>
+<style>body{background:#000;color:#e8fff6;font:15px Consolas,monospace;padding:16px;text-align:center}
+h1{color:#35e6a0}button{background:#0e2a22;color:#ffc24b;border:1px solid #35e6a0;padding:11px 14px;border-radius:8px;font:inherit;cursor:pointer;margin:3px}
+pre{text-align:left;max-width:880px;margin:12px auto;white-space:pre-wrap;background:#050a08;border:1px solid #1f4c3d;padding:10px}
+.grid{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;max-width:880px;margin:12px auto}
+.z{border:1px solid #28405f;background:#172032;padding:7px 2px;font-size:10px;cursor:pointer}.z b{display:block;color:#fff}
+.an{background:#00e5ff;color:#000}.an b{color:#000}</style></head><body>
+<h1>DINOS CORE 3GB · WÜRDE</h1>
+<p>USB-Stift sicher → DINOS CORE 3GB → X/Y/Z tmp · CTRL RAM hell · VDI Camera / Fibre Channel raw<br>
+☀️ Sonne Mann · MA³ oben · Copyright 2026 iki1uc, proprietär</p>
+<canvas id=cv width=600 height=600 style="max-width:92vw;height:auto;background:#000"></canvas>
+<p><button onclick="boot()">BOOT DINOS</button><button onclick="ghost()">GHOST pq unattended GPU</button>
+<button onclick="test()">X α1 · Y β2 · Z γ3 TEST</button><button onclick="halt()">HALT</button></p>
+<div class=grid id=grid></div><pre id=log>bereit · Würde wartet, kein Tadel</pre>
+<script>
+const CORE={core:"dinos-3gb",hash:"?",systeme:81,
+ x:{rolle:"alpha",parameter:1},y:{rolle:"beta",parameter:2},z:{rolle:"gamma",parameter:3},
+ ctrl:{ram:true,hell:true,tmp:true},usb:{sicher:true,raw:true,hotplug:true},
+ ghost:{quelle:"pq",netz:true,unattended:true,gpu:true}};
+let haltAn=false,seq=0,prev="00000000";
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h.toString(16).padStart(8,"0")};
+CORE.hash=hash(JSON.stringify(CORE));
+for(let i=1;i<=81;i++){const d=document.createElement("div");d.className="z"+(i===41?" an":"");
+ d.innerHTML=i+"<b>"+(i===40?"HOME":i===41?"MITTE":"SYS"+i)+"</b>";
+ d.onclick=()=>zeig("System "+i+"/81 · tmp neu nach Neustart · USB Zeuge bleibt");grid.appendChild(d)}
+// on3Vis original, verbessert: HALT stoppt, Würde bleibt
+let t=0;const ctx=cv.getContext("2d");
+function loop(){ctx.clearRect(0,0,600,600);ctx.fillStyle="#000";ctx.fillRect(0,0,600,600);
+ for(let i=0;i<12;i++){const r=40+i*25+Math.sin(t+i)*10;ctx.strokeStyle=`hsl(${i*30},90%,60%)`;ctx.lineWidth=3;
+  ctx.beginPath();ctx.arc(300,300,r,0,Math.PI*2);ctx.stroke()}
+ ctx.fillStyle="#0f0";ctx.beginPath();ctx.arc(300,300,12+Math.sin(t)*3,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#fff";ctx.font="18px monospace";ctx.fillText("ON3 · MA³ WÜRDE · MITTE 41",170,40);
+ if(!haltAn)t+=0.05;requestAnimationFrame(loop)}loop();
+function zeig(txt){const h=hash(prev+"|"+seq+"|"+txt);
+ log.textContent="#"+seq+" "+txt+" hash="+h+" ← "+prev+"\n"+log.textContent;prev=h;seq++}
+function boot(){zeig("BOOT USB sicher raw hotplug → DINOS CORE 3GB hash="+CORE.hash+" → X/Y/Z tmp · CTRL RAM hell tmp · alles andere neu, sauber")}
+function ghost(){zeig("GHOST quelle=pq netz unattended GPU führt · Netzwerk-Backup, offline Kern, VDI Camera Fibre Channel raw")}
+function test(){zeig("TEST X alpha parameter1 · Y beta parameter2 · Z gamma parameter3 · 81 Systeme sagen Zahl, Bekenntnis, Reise nach Jerusalem, wer ist klügste")}
+function halt(){haltAn=!haltAn;zeig(haltAn?"HALT = ZIEL · Tunnel steht, Würde bleibt":"NEU · Zeuge bleibt")}
+zeig("CORE "+JSON.stringify(CORE));
+zeig("ALLE GEGEBEN: dach index 3x3x3d atlantis einwaende godot main-klammer-mann zusammen zeichen · Zeichen % ° ² ³ § · Dreieck Deckel40 · RESPO 9 HOME REAL.PC · Glaskugel Dash Ereignis · Scanner Pump Commander");
+</script></body></html>
